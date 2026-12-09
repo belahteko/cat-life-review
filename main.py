@@ -20,8 +20,11 @@ MAX_CHARS = 199
 
 
 def main() -> None:
+    # Gate checks, mirroring the scorer: one line, 1-199 characters,
+    # and not only white space (verified locally: 126 characters).
     assert 1 <= len(ENTRY) <= MAX_CHARS
     assert "\n" not in ENTRY
+    assert ENTRY.strip() == ENTRY and ENTRY.strip()
     try:
         output = Path("/output/entry.txt")
         output.parent.mkdir(parents=True, exist_ok=True)
